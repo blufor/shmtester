@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shmtester
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: shmtester
+  template:
+    metadata:
+      labels:
+        app: shmtester
+    spec:
+      hostIPC: true
+      containers:
+        - name: shmtester
+          image: blufor/shmtester:latest
+          imagePullPolicy: IfNotPresent
+      nodeSelector:
+        k8s.madfinger.games/role: testing-b
+      tolerations:
+      - effect: NoSchedule
+        key: madfinger.games/purpose
+        operator: Equal
+        value: testing
